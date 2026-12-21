@@ -36,10 +36,15 @@ app.get('/api/health', async (req, res) => {
   }
 });
 
-// An API-only checkout works without the optional sibling website.
-const frontend = path.resolve(__dirname, '..', 'routewise_frontend');
+// Render builds a static copy. Local development reads the live sibling checkout.
+const onRender = process.env.RENDER === 'true';
+const frontend = onRender
+  ? path.join(__dirname, 'generated-frontend')
+  : path.resolve(__dirname, '..', 'routewise_frontend');
 if (fs.existsSync(path.join(frontend, 'index.html'))) {
   app.use(express.static(frontend));
+} else if (onRender) {
+  throw new Error('Frontend missing. Run npm run build before starting on Render.');
 }
 
 app.listen(port, () => {

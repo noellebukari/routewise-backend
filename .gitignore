@@ -1,4 +1,6 @@
 node_modules/
+/generated-frontend/
+/.frontend-build-*/
 .env
 .env.*
 !.env.example

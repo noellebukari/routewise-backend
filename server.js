@@ -31,7 +31,9 @@ app.get('/api/health', async (req, res) => {
     await pool.query('SELECT 1');
     res.json({ message: 'Database connection successful.' });
   } catch (error) {
-    logDatabaseError(error);
+    const code = error?.code;
+    const safeCode = typeof code === 'string' && /^[A-Z0-9_]{5,64}$/.test(code) ? code : 'UNKNOWN';
+    console.error('DB health:', safeCode);
     res.status(503).json({ message: 'Database unavailable.' });
   }
 });

@@ -5,13 +5,14 @@ require('dotenv').config({ path: path.join(__dirname, '.env'), quiet: true });
 const express = require('express');
 const { pool, logDatabaseError } = require('./config/db');
 const { sessionMiddleware } = require('./config/session');
+const { allowPagesPublicReads } = require('./middleware/public-pages-cors');
 
 const app = express();
 const port = process.env.PORT || 3000;
 
 // Render terminates HTTPS at its reverse proxy.
 if (process.env.NODE_ENV === 'production') app.set('trust proxy', 1);
-app.use('/api', sessionMiddleware);
+app.use('/api', allowPagesPublicReads, sessionMiddleware);
 app.use('/api/admin', require('./routes/admin'));
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/profile', require('./routes/profile'));

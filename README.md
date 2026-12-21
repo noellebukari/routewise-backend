@@ -10,6 +10,7 @@ The frontend uses HTML, CSS, and vanilla JavaScript. The backend uses Node.js an
 
 - **Live app** — [RouteWise Commute on Render](https://routewise-commute.onrender.com/)
 - **Backend health check** — [Render API health endpoint](https://routewise-commute.onrender.com/api/health)
+- **Public frontend on GitHub Pages** — [RouteWise Commute](https://noellebukari.github.io/routewise-frontend/)
 
 The frontend and Node.js API are served by the same Render web service. The source code is maintained in separate frontend and backend repositories.
 
